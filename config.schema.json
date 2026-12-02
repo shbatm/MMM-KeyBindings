@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "enableKeyboard": {
+      "type": "boolean",
+      "default": false,
+      "description": "Capture standard browser keyboard input"
+    },
+    "enabledKeyStates": {
+      "type": "array",
+      "default": ["KEY_PRESSED", "KEY_LONGPRESSED"],
+      "items": {
+        "type": "string",
+        "enum": ["KEY_PRESSED", "KEY_LONGPRESSED"]
+      },
+      "description": "Evdev key states that should be handled"
+    },
+    "handleKeys": {
+      "type": "array",
+      "default": [],
+      "items": { "type": "string" },
+      "description": "Additional KeyboardEvent.key names to capture"
+    },
+    "disableKeys": {
+      "type": "array",
+      "default": [],
+      "items": { "type": "string" },
+      "description": "Keyboard or evdev keys to ignore"
+    },
+    "evdev": {
+      "type": "object",
+      "default": {
+        "enabled": true,
+        "eventPath": ["/dev/input/btremote"]
+      },
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the Linux evdev reader"
+        },
+        "eventPath": {
+          "type": "array",
+          "default": ["/dev/input/btremote"],
+          "items": { "type": "string" },
+          "description": "One or more Linux input event paths"
+        }
+      },
+      "description": "Linux evdev reader configuration"
+    },
+    "keyMap": {
+      "type": "object",
+      "default": {
+        "Home": "KEY_HOMEPAGE",
+        "Enter": "KEY_KPENTER",
+        "ArrowLeft": "KEY_LEFT",
+        "ArrowRight": "KEY_RIGHT",
+        "ArrowUp": "KEY_UP",
+        "ArrowDown": "KEY_DOWN",
+        "Menu": "KEY_MENU",
+        "MediaPlayPause": "KEY_PLAYPAUSE",
+        "MediaNextTrack": "KEY_FASTFORWARD",
+        "MediaPreviousTrack": "KEY_REWIND",
+        "Return": "KEY_BACK"
+      },
+      "additionalProperties": { "type": "string" },
+      "description": "Map MagicMirror key names to Linux evdev key names"
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key"],
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Key name to match"
+          },
+          "state": {
+            "type": "string",
+            "enum": ["KEY_PRESSED", "KEY_LONGPRESSED"],
+            "description": "Optional key state to match"
+          },
+          "instance": {
+            "type": "string",
+            "enum": ["SERVER", "LOCAL"],
+            "description": "Optional mirror instance to match"
+          },
+          "mode": {
+            "type": "string",
+            "description": "Optional key mode to match"
+          },
+          "notification": {
+            "type": "string",
+            "description": "Notification to send for a matching action"
+          },
+          "payload": {
+            "description": "Payload sent with the notification"
+          },
+          "changeMode": {
+            "type": "string",
+            "description": "Key mode to activate instead of sending a notification"
+          }
+        },
+        "oneOf": [
+          { "required": ["notification"] },
+          { "required": ["changeMode"] }
+        ]
+      },
+      "description": "Actions to run for matching key presses"
+    }
+  }
+}
