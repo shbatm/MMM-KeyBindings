@@ -1,6 +1,6 @@
 /* Unit tests for keycodes.js using Node's built-in test runner */
 const assert = require("node:assert/strict");
-const {test, describe} = require("node:test");
+const { test, describe } = require("node:test");
 const KEY_CODES = require("../../keycodes.js");
 
 describe("keycodes", () => {

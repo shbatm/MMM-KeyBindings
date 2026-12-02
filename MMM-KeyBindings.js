@@ -38,7 +38,7 @@ Module.register("MMM-KeyBindings", {
         instance: "SERVER",
         mode: "DEFAULT",
         notification: "REMOTE_ACTION",
-        payload: {action: "MONITORTOGGLE"}
+        payload: { action: "MONITORTOGGLE" }
         /*
          * Can also be:
          * changeMode: "NEW_MODE"

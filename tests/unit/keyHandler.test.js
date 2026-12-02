@@ -3,18 +3,18 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const {test, describe} = require("node:test");
+const { test, describe } = require("node:test");
 
 function loadKeyHandlerModule () {
   const sourcePath = path.resolve(__dirname, "../../keyHandler.js");
   const source = fs.readFileSync(sourcePath, "utf8");
-  const sandbox = {console};
+  const sandbox = { console };
   sandbox.globalThis = sandbox;
 
   vm.runInNewContext(
     `${source}\n;globalThis.testExports = {KeyHandler};`,
     sandbox,
-    {filename: sourcePath}
+    { filename: sourcePath }
   );
 
   return {
@@ -22,7 +22,7 @@ function loadKeyHandlerModule () {
   };
 }
 
-const {KeyHandler} = loadKeyHandlerModule();
+const { KeyHandler } = loadKeyHandlerModule();
 
 function plainObject (value) {
   return JSON.parse(JSON.stringify(value));
@@ -50,9 +50,9 @@ describe("KeyHandler.invertMap", () => {
   });
 
   test("handles single entry", () => {
-    const input = {key: "value"};
+    const input = { key: "value" };
     const output = KeyHandler.invertMap(input);
-    assert.deepEqual(plainObject(output), {value: "key"});
+    assert.deepEqual(plainObject(output), { value: "key" });
   });
 
   test("handles special characters in keys and values", () => {
@@ -68,10 +68,10 @@ describe("KeyHandler.invertMap", () => {
   });
 
   test("returns a new object (does not mutate input)", () => {
-    const input = {key: "value"};
+    const input = { key: "value" };
     const output = KeyHandler.invertMap(input);
     assert.notEqual(input, output);
-    assert.deepEqual(input, {key: "value"});
+    assert.deepEqual(input, { key: "value" });
   });
 });
 

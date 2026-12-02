@@ -30,7 +30,7 @@ class KeyHandler {
       ...config
     };
     // Give each instance its own key map so handlers never share state.
-    this.config.map = {...this.config.map};
+    this.config.map = { ...this.config.map };
 
     this.currentMode = "DEFAULT";
     // Build reverse lookup: MMM-KeyBindings key name → local name

@@ -147,7 +147,7 @@ class InputEventReader {
     // value: 0 = released, 1 = pressed, 2 = repeated (held/long press)
     if (value > 0) {
       // Key pressed or held
-      this.pendingKeyPress.set(code, {keyName, value});
+      this.pendingKeyPress.set(code, { keyName, value });
     } else {
       // Key released - determine if it was a short or long press
       const pressedKey = this.pendingKeyPress.get(code);

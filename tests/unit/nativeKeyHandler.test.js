@@ -1,6 +1,6 @@
 /* Unit tests for nativeKeyHandler.js using Node's built-in test runner */
 const assert = require("node:assert/strict");
-const {test, describe} = require("node:test");
+const { test, describe } = require("node:test");
 
 // Mock NativeKeyHandler (browser-based, so we test the object structure)
 const NativeKeyHandler = {
@@ -78,19 +78,19 @@ describe("NativeKeyHandler", () => {
 
   describe("getKeyName", () => {
     test("returns mapped key name from keyMap", () => {
-      const event = {key: "ArrowLeft"};
+      const event = { key: "ArrowLeft" };
       assert.equal(NativeKeyHandler.getKeyName(event), "ArrowLeft");
     });
 
     test("returns null for unmapped key when not in activeKeys", () => {
       NativeKeyHandler.activeKeys = [];
-      const event = {key: "UnknownKey"};
+      const event = { key: "UnknownKey" };
       assert.equal(NativeKeyHandler.getKeyName(event), null);
     });
 
     test("returns key name if it exists in activeKeys", () => {
       NativeKeyHandler.activeKeys = ["CustomKey"];
-      const event = {key: "CustomKey"};
+      const event = { key: "CustomKey" };
       assert.equal(NativeKeyHandler.getKeyName(event), "CustomKey");
     });
 

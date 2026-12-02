@@ -38,7 +38,7 @@ const config = {
       module: "MMM-KeyBindings",
       config: {
         enableKeyboard: true,
-        evdev: {enabled: false},
+        evdev: { enabled: false },
         handleKeys: ["h"],
         actions: [
           {
@@ -46,35 +46,35 @@ const config = {
             state: "KEY_PRESSED",
             mode: "DEFAULT",
             notification: "SHOW_ALERT",
-            payload: {type: "notification", title: "MMM-KeyBindings", message: "← ArrowLeft pressed", timer: 2000}
+            payload: { type: "notification", title: "MMM-KeyBindings", message: "← ArrowLeft pressed", timer: 2000 }
           },
           {
             key: "ArrowRight",
             state: "KEY_PRESSED",
             mode: "DEFAULT",
             notification: "SHOW_ALERT",
-            payload: {type: "notification", title: "MMM-KeyBindings", message: "→ ArrowRight pressed", timer: 2000}
+            payload: { type: "notification", title: "MMM-KeyBindings", message: "→ ArrowRight pressed", timer: 2000 }
           },
           {
             key: "ArrowUp",
             state: "KEY_PRESSED",
             mode: "DEFAULT",
             notification: "SHOW_ALERT",
-            payload: {type: "notification", title: "MMM-KeyBindings", message: "↑ ArrowUp pressed", timer: 2000}
+            payload: { type: "notification", title: "MMM-KeyBindings", message: "↑ ArrowUp pressed", timer: 2000 }
           },
           {
             key: "ArrowDown",
             state: "KEY_PRESSED",
             mode: "DEFAULT",
             notification: "SHOW_ALERT",
-            payload: {type: "notification", title: "MMM-KeyBindings", message: "↓ ArrowDown pressed", timer: 2000}
+            payload: { type: "notification", title: "MMM-KeyBindings", message: "↓ ArrowDown pressed", timer: 2000 }
           },
           {
             key: "Enter",
             state: "KEY_PRESSED",
             mode: "DEFAULT",
             notification: "SHOW_ALERT",
-            payload: {type: "notification", title: "MMM-KeyBindings", message: "Enter pressed", timer: 2000}
+            payload: { type: "notification", title: "MMM-KeyBindings", message: "Enter pressed", timer: 2000 }
           },
           {
             key: "h",

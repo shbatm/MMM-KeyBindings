@@ -96,7 +96,7 @@ window.MMMKeyBindingsNativeKeyHandler = {
    * @param {KeyboardEvent} e - The keyboard event
    */
   handleKeyDown (e) {
-    const {target} = e;
+    const { target } = e;
     if (target && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) {
       return; // don't steal focus from form fields
     }
@@ -119,7 +119,7 @@ window.MMMKeyBindingsNativeKeyHandler = {
    * @param {KeyboardEvent} e - The keyboard event
    */
   handleKeyUp (e) {
-    const {target} = e;
+    const { target } = e;
     if (target && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) {
       return;
     }
