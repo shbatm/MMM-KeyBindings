@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.2.0](https://github.com/shbatm/MMM-KeyBindings/compare/v3.1.1...v3.2.0) (2026-12-02)
+
+### Added
+
+* **config:** add module config schema ([8e453c5](https://github.com/shbatm/MMM-KeyBindings/commit/8e453c5b330a96c0c06ffb79b696a4749c25c252))
+
+### Chores
+
+* convert changelog config to mjs ([5bd6914](https://github.com/shbatm/MMM-KeyBindings/commit/5bd69140ed41790a1410d360aee583c12d7467ac))
+* update devDependencies ([9e32d7b](https://github.com/shbatm/MMM-KeyBindings/commit/9e32d7b3d1d71ef5bd17a8161e004a310b954cb9))
+
+### Code Refactoring
+
+* adapt code base to new linter rules ([bf390f4](https://github.com/shbatm/MMM-KeyBindings/commit/bf390f4c796df8a95c6d07b06205beb4be3c748b))
+
 ## [3.1.1](https://github.com/shbatm/MMM-KeyBindings/compare/v3.1.0...v3.1.1) (2026-10-27)
 
 ### Fixed
